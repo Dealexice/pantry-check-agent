@@ -1,0 +1,434 @@
+@import "tailwindcss";
+@import "@copilotkit/react-core/v2/styles.css";
+
+/* ── iOS "Simple Blue & White" Design System Tokens ── */
+:root {
+  --ios-system-gray-6: #F2F2F7;
+  --ios-system-white: #FFFFFF;
+  --ios-system-blue: #007AFF;
+  --ios-system-blue-light: rgba(0, 122, 255, 0.1);
+  --ios-system-green: #34C759;
+  --ios-system-green-light: rgba(52, 199, 89, 0.12);
+  --ios-system-orange: #FF9500;
+  --ios-system-orange-light: rgba(255, 149, 0, 0.12);
+  --ios-system-red: #FF3B30;
+  --ios-system-red-light: rgba(255, 59, 48, 0.12);
+  --ios-system-yellow: #FFCC00;
+  --ios-system-gray: #8E8E93;
+  --ios-system-gray-dark: #1C1C1E;
+  --ios-system-gray-4: #E5E5EA;
+  --ios-system-gray-5: #D1D1D6;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius-card: 14px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.15), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Expiry color coding - matching PantryCheck reference */
+  --expiry-expired: #FF3B30;
+  --expiry-check-spoiled: #FF6B00;
+  --expiry-nearing: #FF9500;
+  --expiry-stale: #FFCC00;
+  --expiry-check-exp: #8E8E93;
+
+  /* Category badge colors */
+  --cat-dairy: #5AC8FA;
+  --cat-produce: #34C759;
+  --cat-meat: #FF6B6B;
+  --cat-bakery: #FF9500;
+  --cat-beverages: #007AFF;
+  --cat-pantry: #AF52DE;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--ios-system-gray-6);
+  color: var(--ios-system-gray-dark);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Interactive States ── */
+button {
+  font-family: var(--font-family);
+  transition: all 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+  transform: translateY(-0.5px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.9);
+}
+
+input, select, textarea {
+  font-family: var(--font-family);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--ios-system-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15) !important;
+}
+
+/* ── Agentic Workflow Highlights ── */
+.item-highlight-new {
+  border: 2px solid var(--ios-system-blue) !important;
+  box-shadow: 0 0 12px rgba(0, 122, 255, 0.3) !important;
+  animation: pulseBlue 2s infinite alternate;
+}
+
+.expiring-soon-red {
+  border: 2px solid var(--ios-system-red) !important;
+  box-shadow: 0 0 12px rgba(255, 59, 48, 0.3) !important;
+  animation: pulseRed 1.8s infinite alternate;
+}
+
+.expiring-soon-orange {
+  border: 2px solid var(--ios-system-orange) !important;
+  box-shadow: 0 0 10px rgba(255, 149, 0, 0.25) !important;
+}
+
+.completed-strike {
+  text-decoration: line-through;
+  opacity: 0.55;
+  transition: all 0.3s ease;
+}
+
+/* ── Category Color Dots ── */
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Expiry Progress Bar ── */
+.expiry-bar {
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--ios-system-gray-4);
+  margin-top: 6px;
+}
+
+.expiry-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ── Location Badge ── */
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: var(--ios-system-blue-light);
+  color: var(--ios-system-blue);
+  text-transform: capitalize;
+}
+
+/* ── Category collapse/expand ── */
+.category-group {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--ios-system-white);
+  border: 1px solid var(--ios-system-gray-4);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 0.75rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+
+.category-header:hover {
+  background: var(--ios-system-gray-6);
+}
+
+.category-chevron {
+  transition: transform 0.2s ease;
+  color: var(--ios-system-gray);
+  font-size: 0.85rem;
+}
+
+.category-chevron.open {
+  transform: rotate(90deg);
+}
+
+/* ── Card hover effect ── */
+.inventory-card {
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.inventory-card:hover {
+  box-shadow: var(--shadow-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* ── Tab animations ── */
+.tab-content-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.tab-content-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* ── Shopping list item ── */
+.shop-item {
+  transition: all 0.2s ease;
+}
+
+.shop-item:hover {
+  background: #EBEBF0 !important;
+}
+
+/* ── Animations ── */
+@keyframes pulseBlue {
+  from { box-shadow: 0 0 4px rgba(0, 122, 255, 0.2); }
+  to { box-shadow: 0 0 14px rgba(0, 122, 255, 0.5); }
+}
+
+@keyframes pulseRed {
+  from { box-shadow: 0 0 4px rgba(255, 59, 48, 0.2); }
+  to { box-shadow: 0 0 14px rgba(255, 59, 48, 0.5); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scanLine {
+  from { top: 10%; }
+  to { top: 90%; }
+}
+
+.animate-slide-in {
+  animation: slideInUp 0.25s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease forwards;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ios-system-gray-4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ios-system-gray-5);
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  min-width: 18px;
+}
+
+/* ── New items badge (blue) ── */
+.badge-new {
+  background: var(--ios-system-blue);
+  color: #fff;
+}
+
+/* ── Expiry badge color-coded ── */
+.badge-expired { background: var(--ios-system-red-light); color: var(--expiry-expired); }
+.badge-spoiled { background: rgba(255,107,0,0.12); color: var(--expiry-check-spoiled); }
+.badge-nearing { background: var(--ios-system-orange-light); color: var(--expiry-nearing); }
+.badge-stale { background: rgba(255,204,0,0.15); color: #c09000; }
+.badge-fresh { background: var(--ios-system-green-light); color: var(--ios-system-green); }
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--ios-system-white);
+  border: 1px dashed var(--ios-system-gray-4);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  margin-top: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ── CopilotKit Chat Overrides ── */
+.copilotKitChat {
+  background: var(--ios-system-white) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--font-family) !important;
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+  background: var(--ios-system-white);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--ios-system-gray-4);
+  box-shadow: var(--shadow-card);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* ── Tooltip ── */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Header pill tabs ── */
+.pill-tab {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.pill-tab.active {
+  background: var(--ios-system-blue);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,122,255,0.3);
+}
+
+.pill-tab:not(.active) {
+  background: transparent;
+  color: var(--ios-system-gray);
+}
+
+.pill-tab:not(.active):hover {
+  background: rgba(0,0,0,0.04);
+  color: var(--ios-system-gray-dark);
+}
+
+/* ── Hardware Framework Separability & Sidebar Isolation Fix ── */
+html, body, #root {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+
+.copilotKitChat {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.copilotKitChat .copilotKitMessages,
+.copilotKitChat [class*="Messages"] {
+  flex: 1 !important;
+  overflow-y: auto !important;
+}
+
+.copilotKitChat .copilotKitInput,
+.copilotKitChat [class*="Input"],
+.copilotKitChat form {
+  position: sticky !important;
+  bottom: 0 !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #E5E5EA !important;
+  z-index: 50 !important;
+}
+
+/* Give the chat form extra right padding so our image-upload overlay doesn't overlap send */
+.copilotKitChat form {
+  padding-right: 0 !important;
+}

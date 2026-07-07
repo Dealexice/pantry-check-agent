@@ -1,0 +1,27 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "Alice",
+      email: "alice@example.com",
+      dietaryRestrictions: "None",
+      calorieGoal: 2000
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "Bob",
+      email: "bob@example.com",
+      dietaryRestrictions: "Vegetarian",
+      calorieGoal: 1800
+    }
+  ])
+  recipe_insertMany(data: [
+    {
+      title: "Vegetable Stir Fry",
+      instructions: "Chop vegetables and stir fry.",
+      nutritionalSummary: "Healthy and low calorie.",
+      ingredientsUsed: "Broccoli, Carrots, Soy Sauce",
+      user: { id: "550e8400-e29b-41d4-a716-446655440001" }
+    }
+  ])
+}

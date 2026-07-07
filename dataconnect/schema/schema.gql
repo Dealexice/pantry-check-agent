@@ -1,0 +1,38 @@
+type User @table {
+  displayName: String!
+  email: String!
+  dietaryRestrictions: String!
+  calorieGoal: Int
+}
+
+type InventoryItem @table {
+  name: String!
+  quantity: Float!
+  category: String!
+  expirationDate: Date!
+  status: String!
+  user: User!
+}
+
+type Recipe @table {
+  title: String!
+  instructions: String!
+  nutritionalSummary: String!
+  ingredientsUsed: String!
+  imageUrl: String
+  prepTime: Int
+  user: User!
+}
+
+type IngestionEvent @table {
+  sourceType: String!
+  timestamp: Timestamp!
+  rawData: String!
+  user: User!
+}
+
+type ShoppingList @table {
+  createdAt: Timestamp!
+  items: [String]
+  user: User!
+}

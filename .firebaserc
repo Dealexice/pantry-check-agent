@@ -1,0 +1,11 @@
+{
+  "projects": {
+    "default": "kaggle-pantrycheck-500513"
+  },
+  "targets": {},
+  "etags": {
+    "kaggle-pantrycheck-500513": {
+      "extensionInstances": {}
+    }
+  }
+}

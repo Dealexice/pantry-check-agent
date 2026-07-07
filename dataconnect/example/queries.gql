@@ -1,0 +1,36 @@
+mutation CreateInventoryItem($name: String!, $quantity: Float!, $category: String!, $expirationDate: Date!) @auth(level: USER) {
+  inventoryItem_insert(data: {
+    name: $name,
+    quantity: $quantity,
+    category: $category,
+    expirationDate: $expirationDate,
+    status: "active",
+    userId_expr: "auth.uid"
+  })
+}
+
+mutation CreateRecipe($title: String!, $instructions: String!, $nutritionalSummary: String!, $ingredientsUsed: String!) @auth(level: USER) {
+  recipe_insert(data: {
+    title: $title,
+    instructions: $instructions,
+    nutritionalSummary: $nutritionalSummary,
+    ingredientsUsed: $ingredientsUsed,
+    userId_expr: "auth.uid"
+  })
+}
+
+query ListUserRecipes @auth(level: USER) {
+  recipes(where: {userId: {eq_expr: "auth.uid"}}) {
+    title
+    instructions
+    prepTime
+  }
+}
+
+query GetInventoryStatus @auth(level: USER) {
+  inventoryItems(where: {userId: {eq_expr: "auth.uid"}, status: {eq: "active"}}) {
+    name
+    quantity
+    expirationDate
+  }
+}

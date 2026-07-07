@@ -1,0 +1,9 @@
+connectorId: example
+generate:
+  javascriptSdk:
+    - outputDir: ../../google-calendar-mcp/src/dataconnect-generated
+      package: "@dataconnect/generated"
+      packageJsonDir: ../../google-calendar-mcp
+      react: false
+      angular: false
+      clientCache: {}

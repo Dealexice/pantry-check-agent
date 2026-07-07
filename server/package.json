@@ -1,0 +1,17 @@
+{
+  "name": "pantry-check-copilotkit-server",
+  "version": "1.0.0",
+  "description": "CopilotKit Runtime server proxying to the Pantry Check AG-UI agent",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@ag-ui/client": "latest",
+    "@copilotkit/runtime": "latest",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.10.0"
+  }
+}

@@ -1,0 +1,15 @@
+name: "my-agent"
+acli_version: "0.5.0"
+agent_directory: "app"
+region: "us-east1"
+base_template: "adk_a2a"
+generated_at: "2026-06-28T20:36:55.728607+00:00"
+language: "python"
+create_params:
+  deployment_target: "agent_runtime"
+  session_type: "in_memory"
+  cicd_runner: "skip"
+  include_data_ingestion: false
+  is_a2a: true
+  datastore: "none"
+  agent_guidance_filename: "GEMINI.md"
